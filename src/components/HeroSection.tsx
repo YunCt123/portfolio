@@ -212,7 +212,7 @@ export default function HeroSection() {
                     <ArrowRight size={12} className="group-hover/box:translate-x-0.5 transition-transform" />
                   </div>
                   <div className="text-lg font-bold text-zinc-900 dark:text-zinc-100 mt-0.5">
-                    04 Projects
+                    02 Projects
                   </div>
                   <div className="text-[10px] text-cyan-600 dark:text-cyan-400 mt-0.5">
                     Web & Mobile Systems

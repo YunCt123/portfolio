@@ -23,6 +23,7 @@ export interface ProjectItem {
   liveUrl?: string;
   embedUrl?: string;
   zaloMiniAppUrl?: string;
+  githubUrl?: string;
   isLive: boolean;
   statusNote?: string;
   featured?: boolean;
@@ -179,56 +180,24 @@ export const portfolioData: PortfolioData = {
       featured: true,
     },
     {
-      id: "station-based-ev",
-      title: "Station-based EV Rental Platform",
-      role: "Frontend Developer",
-      period: "Oct 2025 – Nov 2025",
-      type: "Multi-platform EV Rental Solution",
+      id: "cobi-bread",
+      title: "Cobi Bread",
+      role: "Full-Stack Developer",
+      period: "Nov 2026 – Present",
+      type: "Bakery E-commerce Platform",
       description:
-        "A comprehensive electric vehicle rental and station management platform. The system delivers a multi-platform solution allowing users to seamlessly locate available rental stations, book diverse EV models, manage active rental sessions, and handle digital checkouts through both web and mobile interfaces.",
+        "Cobi Bread needed a complete online sales channel: a customer storefront with cart and checkout, an admin system for orders, inventory batches and revenue analytics, and instant order alerts for the shop. The hard part was realtime — order updates over WebSockets silently failed while the API ran on serverless functions, so the backend was re-architected onto a long-lived host, and a self-hosted automation layer was added to notify the shop the moment an order arrives.",
       highlights: [
-        "Designed and built the entire mobile application using React Native and Expo Go for end users.",
-        "Implemented identity verification workflows (KYC) required prior to vehicle rental.",
-        "Integrated transaction history tracking and payment processing systems.",
+        "Real-time order pipeline with Socket.IO — new orders appear in the admin panel instantly with no refresh, after diagnosing and fixing the serverless WebSocket failure by moving the NestJS API to a long-lived Render service.",
+        "Self-hosted n8n automation sending Telegram and email notifications on order creation and status changes, connected to the backend through signed webhooks over a secure tunnel.",
+        "Admin analytics dashboard covering revenue, orders, average order value, conversion rate, best sellers and per-branch / per-category breakdowns, powered by a dedicated analytics API.",
+        "Companion native desktop monitor \"Cobi Control\" (Zig + nanoUI) that mirrors the admin dashboard and tracks infrastructure uptime — github.com/YunCt123/Cobi_Control.",
       ],
-      tags: ["React Native", "Expo Go", "Next.js", "TypeScript", "Tailwind CSS"],
-      isLive: false,
-      statusNote: "Backend database decommissioned",
-      featured: true,
-    },
-    {
-      id: "fptu-event-system",
-      title: "FPTU-Event System",
-      role: "Frontend Developer",
-      period: "10 Dec 2025 – 30 Dec 2025",
-      type: "Event Ticketing & Check-in Ecosystem",
-      description:
-        "An internal event registration and ticketing management ecosystem built specifically for FPT University. The system features a fully responsive web administration dashboard for event organizers alongside a dedicated mobile application that facilitates seamless user registrations and swift QR code check-ins.",
-      highlights: [
-        "Initialized both mobile and web project architectures from scratch.",
-        "Developed QR code check-in functionality for streamlined event attendance management.",
-        "Communicated and collaborated with backend developers to handle event seat allocations and ticketing workflows.",
-      ],
-      tags: ["React Native", "Expo Go", "TypeScript", "Tailwind CSS", "REST API"],
-      isLive: false,
-      statusNote: "Internal campus deployment closed",
-      featured: true,
-    },
-    {
-      id: "fitpick",
-      title: "FitPick",
-      role: "Frontend Developer",
-      period: "Oct 2025 – Nov 2025",
-      type: "Health & Nutrition Mobile App",
-      description:
-        "FitPick is a personalized health and nutrition mobile application designed to assist users in discovering and selecting healthy daily meals. Developed using React Native and TypeScript, the cross-platform application features an intuitive meal discovery engine, interactive weekly menu navigation, and integrated responsive search capabilities to optimize user dietary plans.",
-      highlights: [
-        "Focused on designing the web admin dashboard UI and building the mobile app using React Native & Expo Go.",
-        "Collaborated with UI/UX graphic designers to align on app interfaces on Figma and successfully implemented them into code.",
-      ],
-      tags: ["React Native", "TypeScript", "Expo Go", "Figma", "UI/UX"],
-      isLive: false,
-      statusNote: "Backend database decommissioned",
+      tags: ["Next.js", "TypeScript", "NestJS", "Socket.IO", "PostgreSQL"],
+      liveUrl: "https://cobibreadfe.vercel.app/",
+      embedUrl: "https://cobibreadfe.vercel.app/",
+      githubUrl: "https://github.com/YunCt123/Cobi_Bread_Fe",
+      isLive: true,
       featured: true,
     },
   ],

@@ -11,9 +11,30 @@ import {
   Briefcase,
   Layers,
   Sparkles,
-  Database,
+  Github,
+  ExternalLink,
+  Film,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+
+const productFilms = [
+  {
+    id: "cobi-bread-film",
+    title: "Cobi Bread — The Storefront Film",
+    description:
+      "Thirty-five seconds inside the shop: browsing the menu, placing an order, and watching it reach the admin in real time.",
+    src: "/videos/cobi-bread-film.mp4",
+    poster: "/videos/cobi-bread-poster.jpg",
+  },
+  {
+    id: "cobi-control-film",
+    title: "Cobi Control — The Desktop Monitor",
+    description:
+      "Thirty seconds with the native desktop companion: a live revenue dashboard, infrastructure uptime and a built-in focus timer.",
+    src: "/videos/cobi-control-film.mp4",
+    poster: "/videos/cobi-control-poster.jpg",
+  },
+];
 
 export default function HomePage() {
   const { projects } = portfolioData;
@@ -119,7 +140,7 @@ export default function HomePage() {
                   Featured Projects
                 </h3>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1.5 leading-relaxed">
-                  Real-world systems built with React, Next.js, and React Native,
+                  Real-world systems built with React, Next.js, and TypeScript,
                   featuring technical architectural breakdowns.
                 </p>
               </div>
@@ -216,15 +237,9 @@ export default function HomePage() {
                   <span className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">
                     0{idx + 1} • {project.period}
                   </span>
-                  {project.isLive ? (
-                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-semibold">
-                      Live Production
-                    </span>
-                  ) : (
-                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500">
-                      DB Closed
-                    </span>
-                  )}
+                  <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-semibold">
+                    Live Production
+                  </span>
                 </div>
 
                 <div>
@@ -254,7 +269,7 @@ export default function HomePage() {
 
               {/* Action */}
               <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800">
-                {project.isLive ? (
+                {project.zaloMiniAppUrl ? (
                   <div className="flex flex-col sm:flex-row gap-2">
                     <Link
                       href="/live-demo?demo=web"
@@ -273,13 +288,100 @@ export default function HomePage() {
                     </Link>
                   </div>
                 ) : (
-                  <div className="w-full flex items-center justify-between p-2 rounded-xl bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-100 dark:border-zinc-800/80 text-xs text-zinc-500 font-mono">
-                    <span className="flex items-center gap-1.5">
-                      <Database size={13} className="text-amber-500" />
-                      <span>Backend database decommissioned</span>
-                    </span>
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <Link
+                      href={`/live-demo?project=${project.id}&demo=desktop`}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold transition-all shadow-sm active:scale-95"
+                    >
+                      <Play size={13} className="fill-current" />
+                      <span>Web Live Demo (Desktop)</span>
+                    </Link>
+
+                    <Link
+                      href={`/live-demo?project=${project.id}&demo=mobile`}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-all shadow-sm active:scale-95"
+                    >
+                      <Play size={13} className="fill-current" />
+                      <span>Mobile Live Demo</span>
+                    </Link>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.title} GitHub repository`}
+                          className="inline-flex items-center justify-center p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 transition-all active:scale-95 shrink-0"
+                          title="View GitHub repository"
+                        >
+                          <Github size={14} />
+                        </a>
+                      )}
+
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${project.title} in new tab`}
+                        className="inline-flex items-center justify-center p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 transition-all active:scale-95 shrink-0"
+                        title="Open cobibreadfe.vercel.app in new tab"
+                      >
+                        <ExternalLink size={14} />
+                      </a>
+                    </div>
                   </div>
                 )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Product Films Section */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800/80 pb-6">
+          <div>
+            <div className="text-xs font-mono font-semibold tracking-wider uppercase text-cyan-600 dark:text-cyan-400 flex items-center gap-2">
+              <Film size={14} />
+              <span>SHOWCASE FILMS</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-950 dark:text-zinc-100 tracking-tight mt-1">
+              Product Films
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 max-w-md">
+            Short product films highlighting the live storefront flow and native
+            desktop companion in action.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {productFilms.map((film) => (
+            <div
+              key={film.id}
+              className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-zinc-900/80 border border-zinc-200/90 dark:border-zinc-800 shadow-sm hover:shadow-xl hover:border-cyan-500/40 dark:hover:border-zinc-700/80 transition-all bento-card flex flex-col gap-4"
+            >
+              <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800">
+                <video
+                  controls
+                  preload="metadata"
+                  playsInline
+                  poster={film.poster}
+                  className="w-full h-full object-cover"
+                >
+                  <source src={film.src} type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+
+              <div className="space-y-1.5 px-1">
+                <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100">
+                  {film.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  {film.description}
+                </p>
               </div>
             </div>
           ))}

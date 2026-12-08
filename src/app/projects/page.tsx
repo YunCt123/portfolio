@@ -8,7 +8,7 @@ import {
   Calendar,
   Sparkles,
   Play,
-  Database,
+  Github,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
@@ -16,9 +16,9 @@ export default function ProjectsPage() {
   const { projects } = portfolioData;
   const [filter, setFilter] = useState<string>("all");
 
+  const liveCount = projects.filter((p) => p.isLive).length;
   const filteredProjects = projects.filter((p) => {
     if (filter === "live") return p.isLive;
-    if (filter === "archived") return !p.isLive;
     return true;
   });
 
@@ -36,9 +36,9 @@ export default function ProjectsPage() {
               Featured Projects
             </h1>
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Real-world software engineering solutions built for education,
-              mobility, and university ecosystems. Test the live production platform
-              for Rex English directly in our Live Demo studio.
+              Real-world production software built for education and bakery
+              e-commerce. Explore both live platforms or test Rex English
+              directly in our Live Demo studio.
             </p>
           </div>
 
@@ -62,17 +62,7 @@ export default function ProjectsPage() {
                   : "bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
               }`}
             >
-              Active Live Demo (1)
-            </button>
-            <button
-              onClick={() => setFilter("archived")}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-mono transition-all ${
-                filter === "archived"
-                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-semibold shadow-xs"
-                  : "bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
-              }`}
-            >
-              Archived Specs (3)
+              Active Live Demo ({liveCount})
             </button>
           </div>
         </div>
@@ -91,7 +81,7 @@ export default function ProjectsPage() {
               <div className="absolute top-0 right-0 w-44 h-44 bg-gradient-to-bl from-cyan-500/10 via-transparent to-transparent rounded-bl-full pointer-events-none group-hover:from-cyan-500/20 transition-all duration-500" />
 
               <div className="space-y-5">
-                {/* Meta header: Index + Period + Role */}
+                {/* Meta header: Index + Period + Status */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">
@@ -103,17 +93,10 @@ export default function ProjectsPage() {
                     </span>
                   </div>
 
-                  {project.isLive ? (
-                    <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      <span>Live Production</span>
-                    </span>
-                  ) : (
-                    <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 font-medium flex items-center gap-1">
-                      <Database size={11} />
-                      <span>DB Closed / Archived</span>
-                    </span>
-                  )}
+                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span>Live Production</span>
+                  </span>
                 </div>
 
                 {/* Project Title & Category */}
@@ -172,9 +155,9 @@ export default function ProjectsPage() {
                 </div>
               </div>
 
-              {/* Action Buttons: ONLY Live Demo for Rex, or status info for archived projects */}
+              {/* Action Buttons */}
               <div className="pt-6 mt-6 border-t border-zinc-100 dark:border-zinc-800/80">
-                {project.isLive ? (
+                {project.zaloMiniAppUrl ? (
                   <div className="flex flex-col sm:flex-row gap-2.5">
                     <Link
                       href="/live-demo?demo=web"
@@ -203,10 +186,47 @@ export default function ProjectsPage() {
                     </a>
                   </div>
                 ) : (
-                  <div className="flex items-center justify-between p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-100 dark:border-zinc-800/80 text-xs">
-                    <div className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400 font-mono">
-                      <Database size={13} className="text-amber-500 shrink-0" />
-                      <span>Backend DB closed • Project archived for portfolio review</span>
+                  <div className="flex flex-col sm:flex-row gap-2.5">
+                    <Link
+                      href={`/live-demo?project=${project.id}&demo=desktop`}
+                      className="flex-1 flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold shadow-sm transition-all active:scale-95"
+                    >
+                      <Play size={13} className="fill-current" />
+                      <span>Web Live Demo (Desktop)</span>
+                    </Link>
+
+                    <Link
+                      href={`/live-demo?project=${project.id}&demo=mobile`}
+                      className="flex-1 flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-sm transition-all active:scale-95"
+                    >
+                      <Play size={13} className="fill-current" />
+                      <span>Mobile Live Demo</span>
+                    </Link>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.title} GitHub repository`}
+                          className="flex items-center justify-center p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-semibold transition-all active:scale-95 shrink-0"
+                          title="View GitHub repository"
+                        >
+                          <Github size={14} />
+                        </a>
+                      )}
+
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${project.title} in new tab`}
+                        className="flex items-center justify-center p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-semibold transition-all active:scale-95 shrink-0"
+                        title="Open cobibreadfe.vercel.app in new tab"
+                      >
+                        <ExternalLink size={14} />
+                      </a>
                     </div>
                   </div>
                 )}
